@@ -6,6 +6,11 @@
   NODE_VERSION = "22"
   NPM_FLAGS = "--legacy-peer-deps"
 
+# PRのプレビューは、最新のコミットの文に [preview] と書いたときだけ作る（Netlifyのビルド時間は無料枠の月300分で、全サイトで共有するため）
+# 終了コード0で飛ばし、1で作る。mainの公開には影響しない
+[context.deploy-preview]
+  ignore = "! git log -1 --pretty=%B \"$COMMIT_REF\" | grep -qF '[preview]'"
+
 # pnpm を無効にして npm を強制使用
 [build.processing]
   skip_processing = false
